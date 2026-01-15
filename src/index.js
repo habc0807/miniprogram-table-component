@@ -63,7 +63,8 @@ Component({
    * 组件的初始数据
    */
   data: {
-    scrolWidth: '100%'
+    scrolWidth: '100%',
+    columns: []
   },
 
   /**
@@ -72,13 +73,42 @@ Component({
   observers: {
     // 在 numberA 或者 numberB 被设置时，执行这个函数
     'headers': function (headers) {
+      if (!headers) return;
+      
       const reducer = (accumulator, currentValue) => {
         return accumulator + Number(currentValue.width)
       };
       const scrolWidth = headers.reduce(reducer, 0)
 
+      // Calculate sticky offsets
+      let leftOffset = 0;
+      let rightOffset = 0;
+      
+      const columns = headers.map(h => ({...h}));
+
+      // Calculate Left Offsets
+      for (let i = 0; i < columns.length; i++) {
+        if (columns[i].fixed === 'left') {
+          columns[i].stickyLeft = leftOffset;
+          leftOffset += Number(columns[i].width);
+          columns[i].isFixed = true;
+          columns[i].fixDirection = 'left';
+        }
+      }
+
+      // Calculate Right Offsets
+      for (let i = columns.length - 1; i >= 0; i--) {
+        if (columns[i].fixed === 'right') {
+          columns[i].stickyRight = rightOffset;
+          rightOffset += Number(columns[i].width);
+          columns[i].isFixed = true;
+          columns[i].fixDirection = 'right';
+        }
+      }
+
       this.setData({
-        scrolWidth: scrolWidth
+        scrolWidth: scrolWidth,
+        columns: columns
       })
     }
   },
@@ -88,7 +118,7 @@ Component({
    */
   methods: {
     onRowClick(e) {
-      this.triggerEvent('rowClick', e, e.currentTarget.dataset.it)
+      this.triggerEvent('rowClick', e.currentTarget.dataset)
     },
   }
 })

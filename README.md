@@ -150,7 +150,7 @@ Page({
 
 配置项 | 说明 | 类型  | 可选值 | 默认值 | 必填
 ---|---|---|---|---|---
-headers | 表格头部标题、列宽度、列属性 | Array | `{prop: 'datetime', width: 150, label: '日期'}` | [] | yes
+headers | 表格头部标题、列宽度、列属性 | Array | `{prop: 'datetime', width: 150, label: '日期',align:'center',fixed:'left'}` | [] | yes
 data | 表格列表数据 | Array | | [] | no
 stripe | 是否为斑马纹 | boolean | true/false | false | no
 border | 是否有间隔线 | boolean | true/false | false | no

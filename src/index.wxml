@@ -1,14 +1,14 @@
-<scroll-view scroll-x="true" style="width:100%;"  class="table table-border">
+<scroll-view scroll-x="true" scroll-y="true" class="table table-border" style="width:100%; height:{{ height ? height : 'auto' }};">
     <!-- 表格头 start -->
     <view 
         class="thead {{ border ? 'thead-border' : ''}} header-row-class-name" 
-        style="width:{{ scrolWidth }}rpx;"
+        style="width:{{ scrolWidth }}rpx; position: sticky; top: 0; z-index: 100; background: #fff;"
     >
       <view 
-        wx:for="{{ headers }}" 
-        wx:key="*this" 
+        wx:for="{{ columns }}" 
+        wx:key="index" 
         class="td" 
-        style="width:{{ item.width }}rpx;"
+        style="width:{{ item.width }}rpx; {{ item.isFixed ? 'position: sticky; z-index: 10; background: #fff;' : '' }} {{ item.fixDirection === 'left' ? 'left:' + item.stickyLeft + 'rpx;' : '' }} {{ item.fixDirection === 'right' ? 'right:' + item.stickyRight + 'rpx;' : '' }} text-align:{{ item.align ? item.align : 'center' }};"
       >
       {{ item.label }}
       </view>
@@ -16,30 +16,29 @@
     <!-- 表格头 end -->
     
     <!-- 表格体 start -->
-    <scroll-view 
-        scroll-y="true" 
+    <view 
         class="tbody"
-        style="width:{{ scrolWidth }}rpx; height:{{ height ? height : 'auto' }};" 
+        style="width:{{ scrolWidth }}rpx;" 
     >
       <block 
         wx:if="{{ data.length > 0 }}" 
         wx:for-item="it" 
         wx:for="{{ data }}" 
-        wx:key="*this" 
+        wx:key="idx" 
         wx:for-index="idx"
       >
         <view class="tbody-tr {{ stripe ? 'tbody-tr-stripe' : '' }} {{ border ? 'tbody-tr-border' : ''}} row-class-name">
           <view wx:for-item="head" 
-            wx:for="{{ headers }}" 
-            wx:key="*this" 
+            wx:for="{{ columns }}" 
+            wx:key="index" 
             class="td cell-class-name" 
             data-it="{{it}}" 
-            data-row="{{index}}" 
-            data-column="{{idx+1}}"
-            style="width:{{ headers[index].width }}rpx;color:{{ headers[index].color }};" 
+            data-row="{{idx}}" 
+            data-column="{{index}}"
+            style="width:{{ head.width }}rpx;color:{{ head.color }}; {{ head.isFixed ? 'position: sticky; z-index: 5;' : '' }} {{ head.fixDirection === 'left' ? 'left:' + head.stickyLeft + 'rpx;' : '' }} {{ head.fixDirection === 'right' ? 'right:' + head.stickyRight + 'rpx;' : '' }} background:{{ head.isFixed ? (stripe && idx % 2 === 1 ? '#F6F6F6' : '#fff') : '' }}; text-align:{{ head.align ? head.align : 'center' }};" 
             bindtap="onRowClick"
           >     
-          {{it[head["prop"]]}}
+          {{it[head["prop"]]|| '-'}}
           </view>        
         </view>
       </block>
@@ -47,7 +46,6 @@
       <block wx:if="{{ data.length === 0 }}">
         <view class="no-data">{{ msg }}</view>
       </block>
-    </scroll-view>
+    </view>
     <!-- 表格体 end -->
 </scroll-view>
-  

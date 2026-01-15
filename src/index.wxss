@@ -4,7 +4,6 @@
   background: #fff;  
   border-right:none;
   border-radius: 8rpx;  
-  overflow: hidden;
 }
 .thead{
   border-bottom: none;
